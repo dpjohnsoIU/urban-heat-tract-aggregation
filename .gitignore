@@ -1,0 +1,55 @@
+# ---- Credentials / secrets: never commit ----
+*service-account*.json
+*-key.json
+*.pem
+.env
+.ee_credentials
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# ---- OS cruft ----
+.DS_Store
+Thumbs.db
+
+# ---- Manuscript, cover letter, letterhead, LaTeX: kept OUT of the code+data repo ----
+*.tex
+*.bib
+*.pdf
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.out
+*.log
+draft.md
+iu_letterhead.png
+
+# ---- Logs ----
+logs/
+
+# ---- Large, re-derivable geospatial data ----
+*.tif
+*.tiff
+*.nc
+*.parquet
+*.zip
+data/raw/
+data/cache/
+*.gpkg
+*.gpkg-shm
+*.gpkg-wal
+.Rhistory
+
+# Tracked on purpose: src/, figures/, config/, run.py, table1.py, the derived
+# result CSVs under data/ and outputs/, README.md, LICENSE, environment.yml,
+# requirements.txt. Always review `git status` before committing.

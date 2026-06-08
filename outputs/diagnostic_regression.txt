@@ -1,0 +1,6 @@
+Mechanism check: missed population vs within-tract LST variance
+Positive slope => averaging hides more people where tracts are internally more heterogeneous.
+
+k=1.5: missed_pct = 1.297 + 0.3803 * tract_var  (r=0.568, n=56)
+k=2.0: missed_pct = 0.280 + 0.1088 * tract_var  (r=0.338, n=56)
+k=2.5: missed_pct = 0.046 + 0.0245 * tract_var  (r=0.242, n=56)

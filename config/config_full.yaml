@@ -1,0 +1,71 @@
+# ============================================================
+# Heat exposure misclassification study - configuration
+# Edit this file to change the study. Nothing else needs editing.
+# ============================================================
+
+study:
+  name: "tract_averaging_heat_misclassification"
+  composite_start_year: 2019
+  composite_end_year: 2023
+  warm_season_months: [6, 7, 8]      # Jun-Aug daytime
+  k_sweep: [1.5, 2.0, 2.5]           # SD thresholds above city mean
+  # "high exposure" = block/tract LST > (city_mean + k * city_sd)
+
+standardization:
+  # population-weighted city mean/sd (decided): the average RESIDENT's
+  # exposure, not the average hectare. Set to false for area-weighted.
+  population_weighted: true
+
+tract_value:
+  # how the "standard practice" tract value is computed.
+  # "naive_zonal" = mean of raw pixels over tract polygon (honest baseline).
+  # "block_popweighted" = population-weighted mean of block values.
+  method: "naive_zonal"
+
+landsat:
+  collections: ["LANDSAT/LC08/C02/T1_L2", "LANDSAT/LC09/C02/T1_L2"]
+  st_band: "ST_B10"
+  qa_band: "QA_PIXEL"
+  scale_factor: 0.00341802
+  offset: 149.0
+  kelvin_to_c: 273.15
+  export_scale_m: 30
+  max_cloud_scene: 60                 # scene-level cloud % prefilter
+
+census:
+  decennial_year: 2020
+  population_table: "P1"              # total population
+  population_var: "P1_001N"
+  tiger_year: 2023
+
+# ------------------------------------------------------------
+# 12-16 metros, purposive stratified sample.
+# Spanning: compact-NE / Sunbelt-sprawl / Midwest / West,
+# and hot-arid / hot-humid / temperate climate.
+# cbsa_geoid = 5-digit CBSA code. Verify before first run.
+# ------------------------------------------------------------
+cities:
+  # --- Compact Northeast (small tracts) ---
+  - {name: "New York-Newark-Jersey City, NY-NJ",     cbsa_geoid: "35620", stratum: "compact_ne"}
+  - {name: "Boston-Cambridge-Newton, MA-NH",         cbsa_geoid: "14460", stratum: "compact_ne"}
+  - {name: "Philadelphia-Camden-Wilmington, PA-NJ",  cbsa_geoid: "37980", stratum: "compact_ne"}
+  # --- Sunbelt sprawl (large tracts, strong gradient) ---
+  - {name: "Phoenix-Mesa-Chandler, AZ",              cbsa_geoid: "38060", stratum: "sunbelt_arid"}
+  - {name: "Houston-The Woodlands-Sugar Land, TX",   cbsa_geoid: "26420", stratum: "sunbelt_humid"}
+  - {name: "Dallas-Fort Worth-Arlington, TX",        cbsa_geoid: "19100", stratum: "sunbelt_humid"}
+  - {name: "Atlanta-Sandy Springs-Alpharetta, GA",   cbsa_geoid: "12060", stratum: "sunbelt_humid"}
+  - {name: "Las Vegas-Henderson-Paradise, NV",       cbsa_geoid: "29820", stratum: "sunbelt_arid"}
+  # --- Midwest ---
+  - {name: "Chicago-Naperville-Elgin, IL-IN-WI",     cbsa_geoid: "16980", stratum: "midwest"}
+  - {name: "Detroit-Warren-Dearborn, MI",            cbsa_geoid: "19820", stratum: "midwest"}
+  - {name: "Minneapolis-St. Paul-Bloomington, MN-WI", cbsa_geoid: "33460", stratum: "midwest_cold"}
+  # --- West Coast (huge tract-size range) ---
+  - {name: "Los Angeles-Long Beach-Anaheim, CA",     cbsa_geoid: "31080", stratum: "west_coast"}
+  - {name: "Seattle-Tacoma-Bellevue, WA",            cbsa_geoid: "42660", stratum: "west_coast_temperate"}
+  - {name: "Denver-Aurora-Lakewood, CO",             cbsa_geoid: "19740", stratum: "west_semiarid"}
+
+paths:
+  data: "data"
+  outputs: "outputs"
+  logs: "logs"
+  gee_export_folder: "heat_misclass_exports"   # Google Drive folder
